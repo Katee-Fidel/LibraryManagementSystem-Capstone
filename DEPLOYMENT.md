@@ -1,0 +1,83 @@
+# Deployment
+
+The app deploys as two services: the NestJS API and the React (Vite) client. Any host works; the steps below use **Render** (API + managed Postgres) and **Vercel** (client) as the reference setup. Adjust names to your chosen hosts.
+
+## Prerequisites
+
+- Production PostgreSQL database (Render/Neon/Railway/Supabase).
+- A long random `JWT_SECRET` (identical everywhere tokens are issued and verified).
+
+## 1. Database
+
+1. Provision a PostgreSQL instance and copy its connection string.
+2. It becomes the API's `DATABASE_URL`.
+
+## 2. Backend (`api/`)
+
+Environment variables:
+
+| Var | Value |
+|---|---|
+| `DATABASE_URL` | production Postgres connection string |
+| `JWT_SECRET` | long random string (same across environments) |
+| `JWT_EXPIRES_IN` | e.g. `1d` |
+| `CLIENT_ORIGIN` | the deployed frontend URL (exact origin, for CORS) |
+| `PORT` | provided by the host, or `3000` |
+
+Build & start commands:
+
+```bash
+# Build — MUST regenerate the Prisma client and apply migrations
+npm install && npx prisma generate && npx prisma migrate deploy && npm run build
+
+# Start
+npm run start:prod
+```
+
+> **Why `prisma generate` in the build**: the Prisma Client is generated code and is not committed to git. Without it the deployed app crashes on startup. (See Troubleshooting Appendix B.)
+
+Seed production (optional, once):
+```bash
+npm run prisma:seed
+```
+
+## 3. Frontend (`client/`)
+
+Environment variable:
+
+| Var | Value |
+|---|---|
+| `VITE_API_URL` | the deployed backend URL (no trailing slash) |
+
+Build command: `npm install && npm run build` — output in `client/dist`.
+
+### SPA fallback (deep links)
+Refreshing a deep link like `/books/3` must serve `index.html`, not 404. Configure a rewrite:
+
+- **Vercel** — `vercel.json`:
+  ```json
+  { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+  ```
+- **Netlify** — `public/_redirects`:
+  ```
+  /*  /index.html  200
+  ```
+
+## 4. CORS
+
+`main.ts` calls `app.enableCors({ origin: CLIENT_ORIGIN })`. In production set `CLIENT_ORIGIN` to the **exact** deployed frontend origin (comma-separate if more than one). A CORS error in the browser console almost always means this is wrong or missing.
+
+## 5. Post-deploy verification
+
+- [ ] `GET /books` on the API URL returns data.
+- [ ] Frontend loads and the catalog renders from the live API.
+- [ ] Register + login work against production.
+- [ ] A deep link refresh (e.g. `/reading-list`) does not 404.
+- [ ] Admin login reaches `/admin/*`; patron is redirected.
+- [ ] Deployed version matches the submitted repository commit.
+
+## Issues resolved
+
+_Record real problems and fixes here as they happen (owner: Member 5), e.g.:_
+- _[date] Prisma client not generated in build → added `npx prisma generate` to build command._
+- _[date] CORS blocked frontend → set `CLIENT_ORIGIN` to exact Vercel URL._
