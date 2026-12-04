@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PATRON
+  ADMIN
+}
+
+enum BorrowStatus {
+  REQUESTED
+  APPROVED
+  REJECTED
+  RETURNED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String
+  name          String
+  role          Role           @default(PATRON)
+  createdAt     DateTime       @default(now())
+
+  readingList   ReadingListItem[]
+  borrowRequests BorrowRequest[]
+  bookings      Booking[]
+}
+
+model Genre {
+  id    String @id @default(uuid())
+  name  String @unique
+  books Book[]
+}
+
+model Book {
+  id            String   @id @default(uuid())
+  title         String
+  author        String
+  isbn          String   @unique
+  description   String?
+  coverUrl      String?
+  totalCopies   Int      @default(1)
+  availableCopies Int    @default(1)
+  genreId       String
+  genre         Genre    @relation(fields: [genreId], references: [id])
+  createdAt     DateTime @default(now())
+
+  readingList   ReadingListItem[]
+  borrowRequests BorrowRequest[]
+
+  @@index([title])
+  @@index([author])
+}
+
+model ReadingListItem {
+  id       String   @id @default(uuid())
+  userId   String
+  bookId   String
+  addedAt  DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book     Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+}
+
+model BorrowRequest {
+  id          String        @id @default(uuid())
+  userId      String
+  bookId      String
+  status      BorrowStatus  @default(REQUESTED)
+  requestedAt DateTime      @default(now())
+  dueAt       DateTime?
+  returnedAt  DateTime?
+  fineAmount  Float?
+  user        User          @relation(fields: [userId], references: [id])
+  book        Book          @relation(fields: [bookId], references: [id])
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+}
+
+model Space {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  capacity  Int       @default(1)
+  bookings  Booking[]
+}
+
+model Booking {
+  id        String        @id @default(uuid())
+  userId    String
+  spaceId   String
+  startTime DateTime
+  endTime   DateTime
+  status    BookingStatus @default(CONFIRMED)
+  createdAt DateTime      @default(now())
+  user      User          @relation(fields: [userId], references: [id])
+  space     Space         @relation(fields: [spaceId], references: [id])
+
+  @@index([spaceId, startTime, endTime])
+}
