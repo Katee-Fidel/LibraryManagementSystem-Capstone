@@ -2,6 +2,12 @@
 
 The app deploys as two services: the NestJS API and the React (Vite) client. Any host works; the steps below use **Render** (API + managed Postgres) and **Vercel** (client) as the reference setup. Adjust names to your chosen hosts.
 
+Two config files make this close to one-click:
+- [`render.yaml`](render.yaml) — Render Blueprint that provisions the Postgres database + API service and wires `DATABASE_URL` and a generated `JWT_SECRET`. The build runs `prisma generate` + `migrate deploy`.
+- [`client/vercel.json`](client/vercel.json) — Vite framework preset + the SPA rewrite so deep links don't 404.
+
+**Quick path:** (1) Render → New → Blueprint → this repo → apply. (2) Vercel → New Project → this repo, Root Directory `client`, add `VITE_API_URL` = the Render API URL → deploy. (3) Back on Render, set the API's `CLIENT_ORIGIN` to the Vercel URL. Then run the verification checklist below.
+
 ## Prerequisites
 
 - Production PostgreSQL database (Render/Neon/Railway/Supabase).
