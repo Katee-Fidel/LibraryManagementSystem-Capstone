@@ -1,42 +1,53 @@
 # Contributions
 
-One section per team member. Update your own entry **at least daily** with dated notes and links to the issues/PRs that prove the work. Be specific and honest — this is read alongside peer evaluations.
+One section per team member, attributed from the project's git history and GitHub
+contributor list. Each entry lists the member's role, GitHub handle, and dated notes
+tied to the commits that prove the work.
 
-> Replace "Member N" with your name and GitHub username.
+> Dates are commit dates (`git log`). Repository: `Katee-Fidel/LibraryManagementSystem-Capstone`.
 
 ---
 
-## Member 1 — Team Lead / Integrator
-_Name · @github_
+## Fidel Katee — Team Lead / Integrator & Full-stack
+Fidel Katee · [@Katee-Fidel](https://github.com/Katee-Fidel)
 
-Owns: repo & project board, architecture, API contract, integration, release, demo.
+Owns: repo & project board, architecture, API contract, integration, UI redesign,
+testing, release, and deployment.
 
-- _YYYY-MM-DD_ —
+- 2026-12-04 — Initialized the repository: project docs, CI workflow, and the API contract (`docs/API_CONTRACT.md`).
+- 2026-12-04 — Scaffolded the NestJS API (Prisma schema + modules) and the React + Vite client shell with shared infrastructure.
+- 2026-12-04 — Authored unit + e2e tests for the risky logic (auth, fines, borrow transitions, bookings, recommendations).
+- 2026-12-05 — Wired up integration routing across the app and committed the initial Prisma migration.
+- 2026-12-05 — Redesigned the full UI with shadcn/ui and a library-grounded theme: core pages, then reading list, borrows, spaces, recommendations, and the admin screens.
+- 2026-12-05 — Set up deployment: Render Blueprint + Vercel SPA config, fixed the production build output path (`dist/main.js`), wired CORS, and seeded the production database.
 
-## Member 2 — Backend Lead (Auth & RBAC)
-_Name · @github_
+## Sawau Doris — Backend Lead (Auth & RBAC)
+Sawau Doris · [@sawau-dev](https://github.com/sawau-dev)
 
-Owns: Prisma schema & migrations, auth module, JWT strategy, roles guard, auth tests.
+Owns: authentication module, JWT strategy, role-based access control, roles guard.
 
-- _YYYY-MM-DD_ —
+- 2026-12-05 — Implemented authentication and RBAC: JWT login/registration, the JWT strategy, and role-based guards (PATRON / ADMIN).
+- 2026-12-05 — Cleaned up `app.module.ts` import wiring during integration.
 
-## Member 3 — Backend Feature Developer (Catalog & Borrowing)
-_Name · @github_
+## Trizah Biwott — Backend Feature Developer (Catalog & Borrowing)
+Trizah Biwott · [@TrizahT](https://github.com/TrizahT)
 
-Owns: books/genres, search & pagination, reading list, borrow lifecycle, fine calculation, related tests.
+Owns: books & genres, catalog search & pagination, reading list, borrow lifecycle, fine calculation.
 
-- _YYYY-MM-DD_ —
+- 2026-12-04 — Added the catalog and borrowing features: books, genres, search/pagination, reading list, and the borrow request lifecycle with overdue-fine calculation.
 
-## Member 4 — Frontend Lead
-_Name · @github_
+## Tambo Prince — Frontend Lead
+Tambo Prince · [@Oneal-Prince](https://github.com/Oneal-Prince)
 
-Owns: React app shell & routing, auth screens, catalog/search UI, book detail, reading list UI, borrow UI.
+Owns: React pages — catalog/home, book detail, auth screens, reading list, borrow UI.
 
-- _YYYY-MM-DD_ —
+- 2026-12-04 — Built the HomePage with the book catalog and the BookDetail view.
+- 2026-12-04 — Built the LoginPage and registration page.
+- 2026-12-04 — Built the ReadingListPage and the BorrowPage for viewing borrow requests.
 
-## Member 5 — Full-stack / QA Lead
-_Name · @github_
+## Emmanuel Kipchumba Sigei — Backend Feature Developer (Spaces, Bookings & Recommendations)
+Emmanuel Kipchumba Sigei · _GitHub handle: TODO (commit email not linked to a GitHub account)_
 
-Owns: spaces & bookings (API + UI), overlap handling, admin screens, recommendation engine (advanced feature), e2e tests, deployment.
+Owns: study spaces & bookings with overlap prevention, book recommendation engine (advanced feature).
 
-- _YYYY-MM-DD_ —
+- 2026-12-05 — Implemented study spaces and bookings with overlap prevention, plus the recommendation engine.
