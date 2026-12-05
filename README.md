@@ -77,7 +77,17 @@ npm run test:e2e    # e2e tests (requires a reachable test DATABASE_URL)
 
 ## Screenshots
 
-_TODO — add screenshots of catalog, book detail, reading list, booking, admin, and recommendations before submission._
+| Catalog & search | Book detail |
+|---|---|
+| ![Catalog](docs/screenshots/catalog.png) | ![Book detail](docs/screenshots/book-detail.png) |
+
+| Reading list | Study-space booking |
+|---|---|
+| ![Reading list](docs/screenshots/reading-list.png) | ![Study spaces](docs/screenshots/booking.png) |
+
+| Recommendations (for you) | Admin — Librarian desk |
+|---|---|
+| ![Recommendations](docs/screenshots/recommendations.png) | ![Admin](docs/screenshots/admin.png) |
 
 ## Documentation
 
