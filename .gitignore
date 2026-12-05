@@ -5,6 +5,7 @@ build/
 .env.*
 !.env.example
 *.log
+*.tsbuildinfo
 coverage/
 .DS_Store
 api/generated/
