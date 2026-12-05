@@ -72,8 +72,8 @@ npm run test:e2e    # e2e tests (requires a reachable test DATABASE_URL)
 
 ## Live URLs
 
-- Frontend: _TODO after deployment_
-- Backend:  _TODO after deployment_
+- Frontend: https://library-management-system-capstone-eight.vercel.app
+- Backend:  https://library-api-wtxs.onrender.com
 
 ## Screenshots
 

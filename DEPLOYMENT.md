@@ -42,7 +42,9 @@ npm run start:prod
 
 > **Why `prisma generate` in the build**: the Prisma Client is generated code and is not committed to git. Without it the deployed app crashes on startup. (See Troubleshooting Appendix B.)
 
-Seed production (optional, once):
+Seed production: the Render Blueprint runs `npm run prisma:seed` at the end of the
+build, so demo data is created automatically on each deploy (the seed is idempotent).
+To seed a non-Blueprint host manually, run once:
 ```bash
 npm run prisma:seed
 ```
@@ -84,6 +86,7 @@ Refreshing a deep link like `/books/3` must serve `index.html`, not 404. Configu
 
 ## Issues resolved
 
-_Record real problems and fixes here as they happen (owner: Member 5), e.g.:_
-- _[date] Prisma client not generated in build → added `npx prisma generate` to build command._
-- _[date] CORS blocked frontend → set `CLIENT_ORIGIN` to exact Vercel URL._
+_Record real problems and fixes here as they happen (owner: Member 5):_
+- 2026-12-05 Render crashed with `Cannot find module '/opt/render/project/src/api/dist/main'` → `nest build` was compiling `prisma/seed.ts`, which rooted output at `api/` and emitted `dist/src/main.js`. Fixed in [`api/tsconfig.build.json`](api/tsconfig.build.json) by pinning `rootDir: ./src` and excluding `prisma`, so the build emits `dist/main.js`.
+- 2026-12-05 CORS blocked the Vercel frontend → set `CLIENT_ORIGIN` on the API service to the exact Vercel origin (`https://library-management-system-capstone-eight.vercel.app`, no trailing slash).
+- 2026-12-05 Could not seed production (free tier has no Render Shell) → appended `npm run prisma:seed` to the Blueprint `buildCommand`. The seed uses `upsert`, so it is idempotent and safe to run on every deploy.
