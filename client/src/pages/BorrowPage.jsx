@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../api/client';
-
-const STATUS_LABEL = {
-  REQUESTED: 'Requested',
-  APPROVED: 'Borrowed',
-  REJECTED: 'Rejected',
-  RETURNED: 'Returned',
-};
+import PageHeader from '../components/PageHeader';
+import StatusBadge from '../components/StatusBadge';
+import { Button } from '@/components/ui/button';
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function BorrowPage() {
   const [requests, setRequests] = useState([]);
@@ -17,35 +16,52 @@ export default function BorrowPage() {
     api
       .get('/borrow-requests/mine')
       .then((res) => setRequests(res.data))
-      .catch(() => setError('Could not load your borrow requests.'))
+      .catch(() => setError('We couldn’t load your borrow requests.'))
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p>Loading…</p>;
-  if (error) return <p className="error">{error}</p>;
-
   return (
-    <section>
-      <h1>My borrow requests</h1>
-      {requests.length === 0 ? (
-        <p className="muted">You have not requested any books yet.</p>
+    <div className="container py-10 md:py-14">
+      <PageHeader title="Your borrows" subtitle="Track requests, due dates, and any fines owed." />
+
+      {loading ? (
+        <div className="space-y-3">
+          {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-14 w-full" />)}
+        </div>
+      ) : error ? (
+        <p className="rounded-md bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>
+      ) : requests.length === 0 ? (
+        <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed bg-card/50 px-6 py-20 text-center">
+          <p className="font-display text-xl font-semibold">No borrows yet</p>
+          <p className="max-w-sm text-sm text-muted-foreground">When you request a book from the catalog, it’ll appear here with its status.</p>
+          <Button asChild className="mt-2"><Link to="/">Find a book</Link></Button>
+        </div>
       ) : (
-        <table className="data-table">
-          <thead>
-            <tr><th>Book</th><th>Status</th><th>Due</th><th>Fine</th></tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Book</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Due</TableHead>
+              <TableHead className="text-right">Fine</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {requests.map((r) => (
-              <tr key={r.id}>
-                <td>{r.book.title}</td>
-                <td><span className={`badge ${r.status.toLowerCase()}`}>{STATUS_LABEL[r.status]}</span></td>
-                <td>{r.dueAt ? new Date(r.dueAt).toLocaleDateString() : '—'}</td>
-                <td>{r.fineAmount ? `$${r.fineAmount.toFixed(2)}` : '—'}</td>
-              </tr>
+              <TableRow key={r.id}>
+                <TableCell className="font-medium">{r.book.title}</TableCell>
+                <TableCell><StatusBadge status={r.status} /></TableCell>
+                <TableCell className="text-muted-foreground">
+                  {r.dueAt ? new Date(r.dueAt).toLocaleDateString() : '—'}
+                </TableCell>
+                <TableCell className={`text-right ${r.fineAmount ? 'font-semibold text-destructive' : 'text-muted-foreground'}`}>
+                  {r.fineAmount ? `$${r.fineAmount.toFixed(2)}` : '—'}
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       )}
-    </section>
+    </div>
   );
 }

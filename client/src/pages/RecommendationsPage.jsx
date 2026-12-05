@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../api/client';
 import BookGrid from '../components/BookGrid';
+import PageHeader from '../components/PageHeader';
 
 export default function RecommendationsPage() {
   const [books, setBooks] = useState([]);
@@ -11,20 +12,22 @@ export default function RecommendationsPage() {
     api
       .get('/recommendations')
       .then((res) => setBooks(res.data))
-      .catch(() => setError('Could not load recommendations.'))
+      .catch(() => setError('We couldn’t load your recommendations.'))
       .finally(() => setLoading(false));
   }, []);
 
   return (
-    <section>
-      <h1>Recommended for you</h1>
-      <p className="muted">Based on the genres in your reading list and borrow history.</p>
+    <div className="container py-10 md:py-14">
+      <PageHeader
+        title="For you"
+        subtitle="Picked from the genres in your reading list and borrow history."
+      />
       <BookGrid
         books={books}
         loading={loading}
         error={error}
-        emptyLabel="Add books to your reading list or borrow a few, and recommendations will appear here."
+        emptyLabel="Save a few titles or borrow a book, and recommendations will start showing up here."
       />
-    </section>
+    </div>
   );
 }
