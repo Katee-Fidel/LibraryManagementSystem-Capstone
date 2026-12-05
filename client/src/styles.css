@@ -1,26 +1,24 @@
 :root {
   --bg: #f7f8fa;
   --surface: #ffffff;
-  --border: #e3e6ea;
+  --l-border: #e3e6ea;
   --text: #1c2430;
-  --muted: #6b7684;
-  --primary: #2f5fe0;
-  --primary-dark: #244bb3;
+  --l-muted: #6b7684;
+  --l-primary: #2f5fe0;
+  --l-primary-dark: #244bb3;
   --danger: #c23b3b;
   --success: #2e8b57;
-  --radius: 10px;
+  --l-radius: 10px;
 }
 
-* { box-sizing: border-box; }
+/* Legacy styles for pages not yet redesigned. Body theming is owned by
+   index.css (Tailwind base); these rules target legacy component classes. */
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
 }
 
-a { color: var(--primary); text-decoration: none; }
+a { color: var(--l-primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 .navbar {
@@ -29,42 +27,42 @@ a:hover { text-decoration: underline; }
   justify-content: space-between;
   padding: 0.85rem 1.5rem;
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--l-border);
   position: sticky;
   top: 0;
   z-index: 10;
 }
 .brand { font-weight: 700; font-size: 1.15rem; }
 .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.nav-user { color: var(--muted); font-size: 0.9rem; }
+.nav-user { color: var(--l-muted); font-size: 0.9rem; }
 
 .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
 
 h1 { font-size: 1.6rem; margin-bottom: 1rem; }
 h2 { font-size: 1.2rem; margin-top: 1.5rem; }
-.muted { color: var(--muted); }
+.muted { color: var(--l-muted); }
 .error { color: var(--danger); }
-.message { padding: 0.6rem 0.9rem; background: #eef3ff; border-radius: var(--radius); }
+.message { padding: 0.6rem 0.9rem; background: #eef3ff; border-radius: var(--l-radius); }
 .available { color: var(--success); font-weight: 600; }
 .unavailable { color: var(--danger); font-weight: 600; }
 
 button {
-  background: var(--primary);
+  background: var(--l-primary);
   color: #fff;
   border: none;
   padding: 0.5rem 0.9rem;
-  border-radius: var(--radius);
+  border-radius: var(--l-radius);
   cursor: pointer;
   font-size: 0.9rem;
 }
-button:hover { background: var(--primary-dark); }
+button:hover { background: var(--l-primary-dark); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
-button.link { background: none; color: var(--primary); padding: 0 0 0 0.5rem; }
+button.link { background: none; color: var(--l-primary); padding: 0 0 0 0.5rem; }
 
 input, select, textarea {
   padding: 0.5rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--l-border);
+  border-radius: var(--l-radius);
   font-size: 0.95rem;
   font-family: inherit;
 }
@@ -79,8 +77,8 @@ input, select, textarea {
 }
 .book-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--l-border);
+  border-radius: var(--l-radius);
   padding: 1rem;
   color: var(--text);
   transition: transform 0.12s, box-shadow 0.12s;
@@ -95,7 +93,7 @@ input, select, textarea {
   align-items: center;
   justify-content: center;
   font-size: 2.5rem;
-  color: var(--primary);
+  color: var(--l-primary);
   overflow: hidden;
 }
 .book-cover img { width: 100%; height: 100%; object-fit: cover; }
@@ -104,7 +102,7 @@ input, select, textarea {
 .tag {
   display: inline-block;
   background: #eef3ff;
-  color: var(--primary);
+  color: var(--l-primary);
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   font-size: 0.75rem;
@@ -121,17 +119,17 @@ input, select, textarea {
 .booking-form { max-width: 420px; }
 
 .data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--surface); }
-.data-table th, .data-table td { padding: 0.65rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.9rem; }
+.data-table th, .data-table td { padding: 0.65rem; border-bottom: 1px solid var(--l-border); text-align: left; font-size: 0.9rem; }
 .data-table button { margin-right: 0.4rem; padding: 0.35rem 0.6rem; }
 
 .badge { padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; text-transform: capitalize; }
 .badge.requested { background: #fff4e0; color: #9a6b00; }
 .badge.approved, .badge.confirmed { background: #e3f6ec; color: var(--success); }
 .badge.rejected, .badge.cancelled { background: #fde8e8; color: var(--danger); }
-.badge.returned { background: #eef0f2; color: var(--muted); }
+.badge.returned { background: #eef0f2; color: var(--l-muted); }
 
 .plain-list { list-style: none; padding: 0; }
-.plain-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.plain-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--l-border); }
 
 @media (max-width: 600px) {
   .navbar { flex-direction: column; gap: 0.5rem; align-items: flex-start; }

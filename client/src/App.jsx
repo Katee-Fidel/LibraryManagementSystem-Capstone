@@ -13,25 +13,32 @@ import AdminBooks from './pages/admin/AdminBooks';
 import AdminBorrowRequests from './pages/admin/AdminBorrowRequests';
 import AdminBookings from './pages/admin/AdminBookings';
 
+// Pages not yet redesigned keep the legacy `.container` width + padding.
+function Legacy({ children }) {
+  return <div className="container">{children}</div>;
+}
+
 export default function App() {
   return (
-    <>
+    <div className="flex min-h-screen flex-col bg-background">
       <Navbar />
-      <main className="container">
+      <main className="flex-1">
         <Routes>
+          {/* Redesigned pages manage their own width */}
           <Route path="/" element={<HomePage />} />
           <Route path="/books/:id" element={<BookDetail />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/reading-list" element={<ProtectedRoute><ReadingListPage /></ProtectedRoute>} />
-          <Route path="/borrow" element={<ProtectedRoute><BorrowPage /></ProtectedRoute>} />
-          <Route path="/spaces" element={<ProtectedRoute><SpaceBookingPage /></ProtectedRoute>} />
-          <Route path="/recommendations" element={<ProtectedRoute><RecommendationsPage /></ProtectedRoute>} />
-          <Route path="/admin/books" element={<ProtectedRoute role="ADMIN"><AdminBooks /></ProtectedRoute>} />
-          <Route path="/admin/borrows" element={<ProtectedRoute role="ADMIN"><AdminBorrowRequests /></ProtectedRoute>} />
-          <Route path="/admin/bookings" element={<ProtectedRoute role="ADMIN"><AdminBookings /></ProtectedRoute>} />
+          {/* Legacy pages (next redesign pass) */}
+          <Route path="/reading-list" element={<ProtectedRoute><Legacy><ReadingListPage /></Legacy></ProtectedRoute>} />
+          <Route path="/borrow" element={<ProtectedRoute><Legacy><BorrowPage /></Legacy></ProtectedRoute>} />
+          <Route path="/spaces" element={<ProtectedRoute><Legacy><SpaceBookingPage /></Legacy></ProtectedRoute>} />
+          <Route path="/recommendations" element={<ProtectedRoute><Legacy><RecommendationsPage /></Legacy></ProtectedRoute>} />
+          <Route path="/admin/books" element={<ProtectedRoute role="ADMIN"><Legacy><AdminBooks /></Legacy></ProtectedRoute>} />
+          <Route path="/admin/borrows" element={<ProtectedRoute role="ADMIN"><Legacy><AdminBorrowRequests /></Legacy></ProtectedRoute>} />
+          <Route path="/admin/bookings" element={<ProtectedRoute role="ADMIN"><Legacy><AdminBookings /></Legacy></ProtectedRoute>} />
         </Routes>
       </main>
-    </>
+    </div>
   );
 }
