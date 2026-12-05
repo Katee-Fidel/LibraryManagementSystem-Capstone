@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Library-grounded theme — paper ground, ink text, bookcloth green primary */
+    --background: 48 30% 98%;      /* paper  #FCFBF8 */
+    --foreground: 218 48% 16%;     /* ink    #15233B */
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 48% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 48% 16%;
+
+    --primary: 166 74% 21%;        /* shelf  #0E5C4A */
+    --primary-foreground: 48 30% 98%;
+
+    --secondary: 42 26% 91%;
+    --secondary-foreground: 218 48% 16%;
+
+    --muted: 42 24% 93%;
+    --muted-foreground: 217 11% 42%;   /* #5B6472 */
+
+    --accent: 42 40% 90%;
+    --accent-foreground: 218 48% 16%;
+
+    --destructive: 2 62% 42%;          /* oxblood-leaning error */
+    --destructive-foreground: 48 30% 98%;
+
+    --border: 42 22% 85%;              /* cloth edge */
+    --input: 42 22% 83%;
+    --ring: 166 74% 21%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv05';
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+  /* Fraunces optical sizing for display type */
+  .font-display {
+    font-optical-sizing: auto;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
+  }
+}

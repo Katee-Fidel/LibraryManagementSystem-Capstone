@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import AuthLayout from '../components/AuthLayout';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -18,22 +22,34 @@ export default function LoginPage() {
       await login(email, password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message ?? 'Login failed.');
+      setError(err.response?.data?.message ?? 'That email and password don’t match. Try again.');
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <section className="auth-form">
-      <h1>Log in</h1>
-      <form onSubmit={handleSubmit}>
-        <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-        <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
-        {error && <p className="error">{error}</p>}
-        <button disabled={submitting}>{submitting ? 'Logging in…' : 'Log in'}</button>
+    <AuthLayout
+      title="Welcome back"
+      subtitle="Sign in to borrow titles, keep a reading list, and reserve study rooms."
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="password">Password</Label>
+          <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </div>
+        {error && <p role="alert" className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
+        <Button type="submit" className="w-full" size="lg" disabled={submitting}>
+          {submitting ? 'Signing in…' : 'Sign in'}
+        </Button>
       </form>
-      <p>No account? <Link to="/register">Register</Link></p>
-    </section>
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        New here? <Link to="/register" className="font-medium text-primary hover:underline">Get a library card</Link>
+      </p>
+    </AuthLayout>
   );
 }
