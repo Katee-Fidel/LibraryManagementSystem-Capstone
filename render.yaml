@@ -1,0 +1,34 @@
+# Render Blueprint — provisions the API web service + managed Postgres.
+# Deploy: Render Dashboard → New → Blueprint → pick this repo. Render reads
+# this file, creates the database and the service, and wires DATABASE_URL.
+# After the client is live on Vercel, set CLIENT_ORIGIN on the service to that
+# exact URL (it is sync:false so Render does not overwrite it).
+databases:
+  - name: library-db
+    databaseName: library
+    plan: free
+
+services:
+  - type: web
+    name: library-api
+    runtime: node
+    rootDir: api
+    plan: free
+    autoDeploy: true
+    # Regenerate the Prisma client and apply migrations before building.
+    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /books
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: library-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: NODE_VERSION
+        value: "20"
