@@ -15,8 +15,10 @@ services:
     rootDir: api
     plan: free
     autoDeploy: true
-    # Regenerate the Prisma client and apply migrations before building.
-    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npm run build
+    # Regenerate the Prisma client, apply migrations, build, then seed.
+    # The seed is idempotent (upsert), so running it on every deploy is safe
+    # and keeps demo data present without needing the paid Render Shell.
+    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npm run build && npm run prisma:seed
     startCommand: npm run start:prod
     healthCheckPath: /books
     envVars:
